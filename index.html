@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f0c07">
 <title>Untuk Kamu</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f0c07;--gold:#ffc93c;--cream:#fbf3df;--muted:#b3a88e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -270,11 +270,6 @@ body.warm{background:#1c1208}
 .ring{animation:none;transform:rotate(-12deg) rotateX(74deg)}
 @keyframes orbit{from{transform:rotate(-12deg) rotateX(74deg) rotate(0)}to{transform:rotate(-12deg) rotateX(74deg) rotate(360deg)}}
 
-/* planet di hal-hal kecil */
-.chapter::before{content:"";align-self:center;flex-shrink:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffe9a8,#ffc93c 40%,#7a4d12 90%);box-shadow:0 0 30px rgba(255,201,60,.4);animation:float 5s ease-in-out infinite}
-.chapter:nth-child(2)::before{background:radial-gradient(circle at 32% 30%,#d9ccff,#8b6cff 45%,#27185c 90%);box-shadow:0 0 30px rgba(139,108,255,.5)}
-.chapter:nth-child(3)::before{background:radial-gradient(circle at 32% 30%,#c9e6ff,#4aa3ff 45%,#0e305c 90%);box-shadow:0 0 30px rgba(74,163,255,.5)}
-
 /* galeri tanpa gravitasi */
 #stack{animation:drift 7s ease-in-out infinite}
 @keyframes drift{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:0 -16px;rotate:1.2deg}}
@@ -306,6 +301,122 @@ body.warm{background:#1c1208}
 #rocket .fire{position:absolute;left:4px;top:24px;width:6px;height:14px;border-radius:0 0 50% 50%;background:linear-gradient(#fff6d5,#ff9d2e 50%,transparent);transform-origin:top;animation:fire .18s infinite alternate}
 @keyframes fire{to{transform:scaleY(.55)}}
 #rocket.landed .fire{display:none}
+
+/* ===== SATU FOTO, SATU FENOMENA LANGIT ===== */
+.sky{position:relative;isolation:isolate}
+.sky>.photo{z-index:1}
+.chapter .sky{width:84%;margin:0 auto}
+.chapter .sky>.photo{width:100%}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s}
+.fx.front{z-index:2}
+.sky.live .fx{opacity:1}
+.sky:not(.live) .fx *{animation-play-state:paused!important}
+.fx i{position:absolute;display:block}
+.fx svg{position:absolute;overflow:visible}
+
+/* 1. fase bulan */
+.sky.moon-fx{padding-top:42px}
+.moon-fx .fx{bottom:auto;height:28px;display:flex;justify-content:center;gap:14px}
+.moon-fx .fx i{position:relative;width:24px;height:24px;border-radius:50%;overflow:hidden;background:#2b2740;animation:glowmoon 5s infinite}
+.moon-fx .fx i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ffe29a;transform:translateX(var(--p))}
+@keyframes glowmoon{10%{box-shadow:0 0 18px 5px rgba(255,214,110,.75);scale:1.25}25%{box-shadow:none;scale:1}}
+
+/* 2. korona gerhana */
+.corona-fx .fx i{left:50%;top:42%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%}
+.corona-fx .fx i:first-child{background:repeating-conic-gradient(rgba(255,201,60,.55) 0 3deg,transparent 8deg 17deg);-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%);animation:spin 40s linear infinite}
+.corona-fx .fx i:last-child{background:radial-gradient(circle,rgba(255,226,150,.8) 30%,rgba(255,150,50,.3) 50%,transparent 70%);animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{scale:1.12;opacity:.65}}
+
+/* 3. rasi bintang */
+.rasi-fx .fx svg{width:130px;height:100px;right:-16px;top:-52px;filter:drop-shadow(0 0 5px #ffc93c)}
+.rasi-fx .fx path{fill:none;stroke:#ffe29a;stroke-width:1.2;stroke-dasharray:100;animation:draw 6s ease-in-out infinite}
+.rasi-fx .fx circle{fill:#fff6d5;animation:pulse 2s infinite}
+@keyframes draw{0%{stroke-dashoffset:100}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+
+/* 4. komet random */
+.komet-fx .fx svg{left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px)}
+.komet-fx .fx rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:23px;fill:none;stroke-linecap:round;animation:wander 9s ease-in-out infinite}
+.komet-fx .fx .tail{stroke:#ffc93c;stroke-width:3;stroke-dasharray:16 84;opacity:.55}
+.komet-fx .fx .head{stroke:#fff6d5;stroke-width:8;stroke-dasharray:.5 99.5;filter:drop-shadow(0 0 7px #ffc93c)}
+@keyframes wander{0%{stroke-dashoffset:0}22%{stroke-dashoffset:-70}35%{stroke-dashoffset:-48}60%{stroke-dashoffset:-155}72%{stroke-dashoffset:-130}100%{stroke-dashoffset:-200}}
+
+/* 5. aurora */
+.aurora-fx{margin-top:50px}
+.aurora-fx .fx{inset:-70px -34px 10% -34px}
+.aurora-fx .fx i{top:0;bottom:0;width:48%;border-radius:50%;filter:blur(20px);background:linear-gradient(transparent,rgba(80,255,180,.75) 25%,rgba(139,108,255,.6) 65%,transparent);animation:wave 6s ease-in-out infinite alternate}
+.aurora-fx .fx i:nth-child(1){left:0}
+.aurora-fx .fx i:nth-child(2){left:27%;animation-delay:-2s;animation-duration:8s}
+.aurora-fx .fx i:nth-child(3){right:0;animation-delay:-4s}
+@keyframes wave{from{transform:translateX(-14px) skewX(-12deg) scaleY(.85)}to{transform:translateX(18px) skewX(12deg) scaleY(1.1)}}
+
+/* 6. hujan meteor */
+.meteor-fx .fx{inset:-55px -28px -20px}
+.meteor-fx .fx i{width:105px;height:3px;filter:drop-shadow(0 0 5px #ffc93c);border-radius:2px;background:linear-gradient(90deg,#fff6d5,transparent);rotate:-35deg;opacity:0;animation:fall 2.8s linear infinite}
+@keyframes fall{0%{opacity:0;translate:40px -30px}15%{opacity:1}55%,100%{opacity:0;translate:-80px 55px}}
+
+/* 7. nebula ganti mood */
+.mood-fx .fx{inset:-14px}
+.mood-fx.live .fx{opacity:.6}
+.mood-fx .fx i{inset:0;border-radius:45%;filter:blur(24px);background:conic-gradient(#8b6cff,#ff77b7,#ffc93c,#4aa3ff,#8b6cff);animation:mood 9s linear infinite}
+@keyframes mood{50%{filter:blur(24px) hue-rotate(110deg);scale:1.05}}
+
+/* 8. kunang-kunang bintang */
+.fly-fx .fx i{width:6px;height:6px;border-radius:50%;background:#fff2b8;box-shadow:0 0 12px 4px rgba(255,201,60,.8);animation:gather 4.5s ease-in-out infinite}
+@keyframes gather{0%,100%{translate:var(--x) var(--y);opacity:.2}50%{translate:0 0;opacity:1}}
+
+/* kilau holografik galeri */
+.card i{background:linear-gradient(115deg,transparent 25%,rgba(139,108,255,.35) 40%,rgba(80,255,180,.3) 50%,rgba(255,201,60,.4) 60%,transparent 75%);background-size:250% 250%;background-position:var(--x,100%) var(--y,100%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+.card.drag i{opacity:1}
+
+/* ===== LATAR PERJALANAN ===== */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body.warm{background:#05040b}
+
+/* ===== SURAT DARI LUAR ANGKASA ===== */
+@property --sudut{syntax:"<angle>";inherits:false;initial-value:0deg}
+#letter{position:relative;color:var(--cream);background:linear-gradient(165deg,rgba(28,24,66,.86),rgba(9,9,26,.9) 55%,rgba(30,18,54,.86));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:22px;padding:30px 24px 34px;box-shadow:0 25px 70px rgba(0,0,0,.6),0 0 50px rgba(139,108,255,.25)}
+#letter.rise{animation:rise 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.9)}}
+#letter::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--sudut),rgba(255,201,60,.3),rgba(255,201,60,.3) 65%,#fff6d5 80%,#ffc93c 86%,rgba(255,201,60,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:keliling 6s linear infinite}
+@keyframes keliling{to{--sudut:360deg}}
+.kepala{position:relative;height:150px;margin-bottom:22px}
+.kepala svg{position:absolute;overflow:visible}
+.rasiR{left:0;top:8px;width:110px;height:130px;filter:drop-shadow(0 0 6px #ffc93c)}
+.rasiR path{fill:none;stroke:#ffe29a;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.4s .6s ease-in-out}
+.rasiR circle{fill:#fff6d5;animation:pulse 2.2s infinite}
+#letter.rise .rasiR path{stroke-dashoffset:0}
+.perangko{right:-4px;top:0;width:128px;height:106px;transform:rotate(7deg)}
+#letter p{font-weight:300;color:#fbf3df}
+#letter p.in{transition:opacity 1s,transform 1s,filter 1s,color .5s,text-shadow .5s}
+#letter p.redup{color:rgba(251,243,223,.5)}
+#letter p.baca{text-shadow:0 0 16px rgba(255,214,120,.45)}
+#letter p.ttd{text-align:right;margin-top:26px;color:#fbf3df}
+.ttd small{display:block;font-size:.85rem;font-style:italic;opacity:.75}
+.ttd strong{display:inline-block;font:600 2.5rem/1.3 Caveat,cursive;color:var(--gold);padding:0 6px}
+.ttd strong::after{content:"";display:block;height:3px;border-radius:3px;margin-left:-60px;background:linear-gradient(90deg,transparent,#ffc93c 80%,#fff);box-shadow:8px 0 12px -2px #ffc93c;transform-origin:left;transform:scaleX(0);transition:transform 1.4s}
+.ttd.in strong::after{transform:scaleX(1);transition-delay:inherit}
+#segel{display:block;margin:20px auto 0;width:74px;height:74px;padding:0;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;font-size:2rem;color:#7a4d08;background:radial-gradient(circle at 32% 28%,#ffe9a8,#f2b52c 50%,#9c670f);box-shadow:inset 0 0 0 6px rgba(140,90,10,.35),0 6px 22px rgba(255,201,60,.45);animation:breath 3s ease-in-out infinite}
+.hujan{position:fixed;top:-20px;z-index:16;pointer-events:none;color:var(--gold);text-shadow:0 0 10px #ffc93c;animation:turun linear forwards}
+@keyframes turun{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+
+/* ===== MENDARAT DI BULAN ===== */
+#moon{display:none;max-width:none;height:92vh;padding:0;overflow:hidden}
+body.warm #moon{display:block}
+#moon .judul{position:absolute;top:8%;left:20px;right:20px;text-align:center;font:italic 500 1.3rem 'Playfair Display',serif}
+.bumi{position:absolute;right:14%;top:27%;width:72px;height:72px;border-radius:50%;background:radial-gradient(ellipse 30% 18% at 35% 35%,#6fcf8a 60%,transparent 70%),radial-gradient(ellipse 22% 28% at 68% 66%,#5dbb7c 60%,transparent 70%),radial-gradient(circle at 32% 30%,#9fd8ff,#2f7fd6 45%,#08204a 80%);box-shadow:0 0 30px 6px rgba(90,170,255,.45)}
+.tanah{position:absolute;left:-35%;right:-35%;bottom:-22%;height:56%;border-radius:50% 50% 0 0/45% 45% 0 0;background:radial-gradient(ellipse 5% 4% at 30% 22%,#4d4a5c 60%,#a9a5b8 72%,transparent 76%),radial-gradient(ellipse 8% 6% at 66% 36%,#4d4a5c 60%,#9d99ad 72%,transparent 76%),radial-gradient(ellipse 4% 3% at 52% 12%,#55526a 60%,#aaa6ba 74%,transparent 78%),radial-gradient(ellipse 6% 5% at 40% 52%,#454256 60%,#908ca2 72%,transparent 76%),linear-gradient(#bbb7c8,#5d596f 35%,#1d1a2b 75%);box-shadow:0 -6px 34px rgba(220,215,255,.35)}
+#lander{position:absolute;left:30%;bottom:calc(34% - 6px);width:14px;height:30px;scale:2.4;transform-origin:bottom;translate:0 -460px;transition:translate 3s cubic-bezier(.2,.7,.3,1)}
+#moon.land #lander{translate:0 0}
+#lander .ship{transform:none}
+#moon.done .fire{display:none}
+#rocket .body,#lander .body{position:absolute;left:2px;top:0;width:10px;height:24px;border-radius:50% 50% 25% 25%/45% 45% 12% 12%;background:linear-gradient(90deg,#fff,#d8d3ea 60%,#9a92b8)}
+#lander .ship{position:absolute;inset:0}
+#lander .body::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--gold)}
+#lander .fin{position:absolute;top:15px;width:5px;height:11px;background:var(--gold)}
+#lander .fin.l{left:-1px;clip-path:polygon(100% 0,100% 80%,0 100%)}
+#lander .fin.r{right:-1px;clip-path:polygon(0 0,100% 100%,0 80%)}
+#lander .fire{position:absolute;left:4px;top:24px;width:6px;height:14px;border-radius:0 0 50% 50%;background:linear-gradient(#fff6d5,#ff9d2e 50%,transparent);transform-origin:top;animation:fire .18s infinite alternate}
+#rocket.hide{opacity:0}
 </style>
 </head>
 <body class="locked">
@@ -320,6 +431,7 @@ body.warm{background:#1c1208}
 </div>
 
 <div id="nebula"></div>
+<canvas id="scene"></canvas>
 <canvas id="dust"></canvas>
 <div id="flash"></div>
 <div id="rocket" aria-hidden="true"><div class="ship"><i class="fire"></i><i class="fin l"></i><i class="fin r"></i><i class="body"></i></div></div>
@@ -333,7 +445,7 @@ body.warm{background:#1c1208}
     <p class="hint">scroll pelan-pelan ↓</p>
   </section>
 
-  <section>
+  <section id="sWajah">
     <h2 class="reveal">Lima <em>wajah</em></h2>
     <p class="sub reveal">Semuanya favorit. Jangan suruh milih.</p>
     <div id="faces"></div>
@@ -345,19 +457,19 @@ body.warm{background:#1c1208}
     <canvas id="heart"></canvas>
   </section>
 
-  <section>
+  <section id="sKecil">
     <h2 class="reveal">Hal-hal <em>kecil</em></h2>
     <p class="sub reveal">Yang mungkin lu ga sadar.</p>
     <div id="small"></div>
   </section>
 
-  <section>
+  <section id="sGaleri">
     <h2 class="reveal">Galeri <em>hidup</em></h2>
     <p class="sub reveal">Gerakin fotonya. Lempar ke samping buat lanjut.</p>
     <div id="stack" class="reveal"></div>
   </section>
 
-  <section>
+  <section id="sAu">
     <h2 class="reveal">Di semua <em>AU</em></h2>
     <p class="sub reveal">Ganti semestanya, endingnya sama.</p>
     <div id="aus"></div>
@@ -370,6 +482,12 @@ body.warm{background:#1c1208}
     <button id="env" aria-label="Buka surat"><span class="disk"></span><span class="core"></span><span class="band"></span></button>
     <div id="letter"></div>
     <div id="music"></div>
+  </section>
+  <section id="moon">
+    <p class="judul reveal">sejauh apa pun jaraknya,<br>tujuannya tetap rani.</p>
+    <div class="bumi"></div>
+    <div class="tanah"></div>
+    <div id="lander" aria-hidden="true"><div class="ship"><i class="fire"></i><i class="fin l"></i><i class="fin r"></i><i class="body"></i></div></div>
   </section>
 </main>
 
@@ -488,8 +606,30 @@ if (CONFIG.tanggalJadian){
 }
 CONFIG.lima.forEach((f,i)=>{ const d = el('div','face'); d.append(photo(f.foto,'FOTO '+(i+1)), el('p','',f.teks)); $('#faces').appendChild(d); });
 CONFIG.halKecil.forEach(h=>{ const d = el('div','chapter'); const p = photo(h.foto,'FOTO'); p.classList.add('reveal'); d.append(el('h3','reveal',h.judul), el('p','reveal',h.teks), p); [...d.children].forEach((c,i)=>c.style.transitionDelay=i*.45+'s'); $('#small').appendChild(d); });
+
+/* efek per foto: urutan sama dengan CONFIG.lima lalu CONFIG.halKecil */
+function layer(cls){ return el('div','fx'+(cls?' '+cls:'')); }
+function bits(box, n, style){ for(let i=0;i<n;i++){ const b = el('i'); if (style) b.style.cssText = style(i); box.appendChild(b); } return box; }
+const FX = {
+  moon: () => bits(layer(),5,i=>`--p:${['-17px','-9px','0px','9px','17px'][i]};animation-delay:${i}s`),
+  corona: () => bits(layer(),2),
+  rasi: () => { const f = layer('front'); f.innerHTML = '<svg viewBox="0 0 130 100"><path pathLength="100" d="M8 70L34 38L62 52L84 14L118 30L104 78L62 52"/>'+[[8,70],[34,38],[62,52],[84,14],[118,30],[104,78]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" style="animation-delay:${i*.3}s"/>`).join('')+'</svg>'; return f; },
+  komet: () => { const f = layer('front'); f.innerHTML = '<svg><rect class="tail" pathLength="100"/><rect class="head" pathLength="100"/></svg>'; return f; },
+  aurora: () => bits(layer(),3),
+  meteor: () => bits(layer(),9,i=>`left:${(i*37)%100}%;top:${i<5?(i*3):(i*29)%85}%;animation-delay:${(i*.55).toFixed(2)}s`),
+  mood: () => bits(layer(),1),
+  fly: () => bits(layer('front'),18,i=>{ const side=i%4, t=(i*23+7)%100; const pos = side===0?`left:${t}%;top:-3%`:side===1?`left:${t}%;top:101%`:side===2?`left:-4%;top:${t}%`:`left:102%;top:${t}%`; return `${pos};--x:${(i%2?1:-1)*(14+i%5*6)}px;--y:${(i%3-1)*30}px;animation-delay:${-(i*.37).toFixed(2)}s`; })
+};
+const liveIO = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{threshold:.15});
+function decorate(box, name){
+  const p = box.querySelector('.photo'), w = el('div','sky '+name+'-fx');
+  p.before(w); w.append(FX[name](), p); liveIO.observe(w);
+}
+['moon','corona','rasi','komet','aurora'].forEach((n,i)=>{ const f = $('#faces').children[i]; if (f) decorate(f,n); });
+['meteor','mood','fly'].forEach((n,i)=>{ const c = $('#small').children[i]; if (c) decorate(c,n); });
+
 CONFIG.au.forEach(a=>{ const d = el('div','au'); d.appendChild(el('h3','reveal',a.judul)); a.chat.forEach(([who,t],i)=>{ const b = el('div','bubble reveal'+(who==='aku'?' me':''),t); b.style.transitionDelay = (i*.5)+'s'; d.appendChild(b); }); $('#aus').appendChild(d); });
-CONFIG.surat.concat(CONFIG.penutup).forEach((t,i)=>{ const p = el('p','reveal',t); p.style.transitionDelay = (i*.7)+'s'; $('#letter').appendChild(p); });
+CONFIG.surat.concat(CONFIG.penutup).forEach((t,i)=>{ const p = el('p','reveal',t); p.style.transitionDelay = (1.8+i*.7)+'s'; $('#letter').appendChild(p); });
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.2});
 // elemen geser samping diamati lewat wadah yang tidak bergeser
@@ -600,9 +740,11 @@ function drawSky(t){
   if (shoot){
     shoot.l += .025;
     const x = shoot.x - shoot.l*w*.8, y = shoot.y + shoot.l*h*.35;
-    const g = dx.createLinearGradient(x,y,x+80,y-35);
-    g.addColorStop(0,`rgba(255,236,180,${1-shoot.l})`); g.addColorStop(1,'rgba(255,236,180,0)');
-    dx.strokeStyle = g; dx.lineWidth = 2; dx.beginPath(); dx.moveTo(x,y); dx.lineTo(x+80,y-35); dx.stroke();
+    const g = dx.createLinearGradient(x,y,x+130,y-57);
+    g.addColorStop(0,`rgba(255,214,100,${1-shoot.l})`); g.addColorStop(1,'rgba(255,201,60,0)');
+    dx.strokeStyle = g; dx.lineCap = 'round'; dx.lineWidth = 4; dx.beginPath(); dx.moveTo(x,y); dx.lineTo(x+130,y-57); dx.stroke();
+    dx.fillStyle = `rgba(255,246,213,${1-shoot.l})`; dx.shadowColor = '#ffc93c'; dx.shadowBlur = 16;
+    dx.beginPath(); dx.arc(x,y,3.5,0,7); dx.fill(); dx.shadowBlur = 0;
     if (shoot.l>=1){ shoot = null; nextShoot = t+3500+Math.random()*4000; }
   }
 }
@@ -654,13 +796,114 @@ $('#env').onclick = ()=>{
   sucking = true; $('#env').classList.add('suck');
   setTimeout(()=>$('#flash').classList.add('on'),1100);
   setTimeout(()=>{
-    sucking = false; $('#env').style.display = 'none'; $('#letter').style.display = 'block'; document.body.classList.add('warm');
+    sucking = false; $('#env').style.display = 'none'; $('#letter').style.display = 'block'; $('#letter').classList.add('rise'); setTimeout(sorot,3000); document.body.classList.add('warm');
     $('#letter').scrollIntoView({block:'start'}); $('#flash').classList.remove('on');
     setTimeout(()=>document.querySelectorAll('#letter .reveal').forEach(p=>p.classList.add('in')),500);
   },1900);
 };
 const m = CONFIG.spotify.match(/track\/([A-Za-z0-9]+)/);
 if (m){ const f = el('iframe'); f.src = 'https://open.spotify.com/embed/track/'+m[1]; f.height = 152; f.allow = 'autoplay; encrypted-media'; $('#music').appendChild(f); }
+
+/* ===== kartu surat ===== */
+(function(){
+  const L = $('#letter'), k = el('div','kepala');
+  const titik = [[18,118],[18,66],[18,14],[62,14],[84,40],[62,66],[90,118]];
+  k.innerHTML = '<svg class="rasiR" viewBox="0 0 110 130"><path pathLength="100" d="M18 118L18 66L18 14L62 14L84 40L62 66L18 66L62 66L90 118"/>'+titik.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" style="animation-delay:${i*.3}s"/>`).join('')+'</svg>'
+   + '<svg class="perangko" viewBox="0 0 128 106"><rect x="52" y="4" width="70" height="84" rx="3" fill="#17133a" stroke="#fbf3df" stroke-width="3" stroke-dasharray="2 4"/><g transform="translate(87 46) rotate(35)"><path d="M0-26C11-14 11 6 7 16H-7C-11 6-11-14 0-26Z" fill="#fbf3df"/><circle cy="-6" r="4.5" fill="#4aa3ff" stroke="#ffc93c" stroke-width="2"/><path d="M-7 6L-14 20L-6 16ZM7 6L14 20L6 16Z" fill="#ffc93c"/><path d="M-4 18Q0 38 4 18Z" fill="#ff9d2e"/></g><g fill="none" stroke="#ffc93c" stroke-width="1.5" opacity=".85"><circle cx="42" cy="70" r="30"/><circle cx="42" cy="70" r="24" stroke-dasharray="3 3"/></g><text x="42" y="75" text-anchor="middle" font-size="15" font-weight="600" fill="#ffc93c">10.10</text></svg>';
+  L.prepend(k);
+  const akhir = L.lastElementChild, [kata, nama] = CONFIG.penutup.split('—');
+  if (nama){ akhir.textContent = ''; akhir.classList.add('ttd'); akhir.append(el('small','',kata.trim()), el('strong','',nama.trim())); }
+  const segel = el('button','reveal','♥'); segel.id = 'segel'; segel.setAttribute('aria-label','Segel hati');
+  const wadah = el('div'); wadah.appendChild(segel); segel.classList.remove('reveal'); L.appendChild(wadah);
+  segel.onclick = ()=>{
+    for(let i=0;i<45;i++){
+      const b = el('span','hujan',['✦','★','✧','♥'][i%4]);
+      b.style.cssText = `left:${Math.random()*96}vw;font-size:${10+Math.random()*18}px;animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;
+      document.body.appendChild(b); setTimeout(()=>b.remove(),5500);
+    }
+  };
+})();
+
+/* paragraf yang lagi dibaca paling terang */
+function sorot(){
+  const ps = [...document.querySelectorAll('#letter p:not(.ttd)')];
+  if (!document.body.classList.contains('warm')) return;
+  let best, jarak = 1e9;
+  ps.forEach(p=>{ const b = p.getBoundingClientRect(), d = Math.abs((b.top+b.bottom)/2 - innerHeight*.5); if (d<jarak){ jarak = d; best = p; } });
+  ps.forEach(p=>{ p.classList.toggle('baca',p===best); p.classList.toggle('redup',p!==best); });
+}
+addEventListener('scroll', sorot, {passive:true});
+
+/* ===== latar yang berubah tiap section ===== */
+const sc = $('#scene'), sx2 = sc.getContext('2d');
+function kanvas(w,h,gambar){ const c = document.createElement('canvas'); c.width = w; c.height = h; gambar(c.getContext('2d')); return c; }
+function cahaya(g,x,y,r,warna){ const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(${warna})`); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x-r,y-r,r*2,r*2); }
+const acak = () => (Math.random()+Math.random()+Math.random()-1.5)/1.5;
+const bimaSakti = kanvas(600,1300,g=>{
+  g.translate(300,650); g.rotate(.5);
+  for(let i=0;i<70;i++) cahaya(g,acak()*130,(Math.random()-.5)*1300,40+Math.random()*80,['255,201,110,.09','139,108,255,.11','200,190,255,.07'][i%3]);
+  for(let i=0;i<30;i++) cahaya(g,acak()*50,(Math.random()-.5)*1200,20+Math.random()*45,'4,3,10,.35');
+  for(let i=0;i<1900;i++){ g.fillStyle = `rgba(${i%7?'235,232,255':'255,214,130'},${Math.random()*.8+.1})`; g.beginPath(); g.arc(acak()*180,(Math.random()-.5)*1300,Math.random()*1.2+.2,0,7); g.fill(); }
+});
+const galaksiKecil = kanvas(200,200,g=>{
+  g.translate(100,100); cahaya(g,0,0,40,'255,226,160,.8');
+  for(let i=0;i<520;i++){ const r = Math.pow(Math.random(),.8)*90, a = (i%2)*Math.PI + r*.065 + acak()*.6; g.fillStyle = r<30?'rgba(255,220,140,.9)':'rgba(176,160,255,.8)'; g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,1.2,0,7); g.fill(); }
+});
+const planet = kanvas(500,500,g=>{
+  const cincin = (a,b)=>{ g.save(); g.translate(250,250); g.rotate(-.35); [[225,58,10,.22],[198,50,4,.4],[180,45,8,.14]].forEach(([rx,ry,t,o])=>{ g.strokeStyle = `rgba(226,200,150,${o})`; g.lineWidth = t; g.beginPath(); g.ellipse(0,0,rx,ry,0,a,b); g.stroke(); }); g.restore(); };
+  cincin(Math.PI,Math.PI*2);
+  g.save(); g.beginPath(); g.arc(250,250,125,0,7); g.clip(); g.fillStyle = '#0c0a18'; g.fillRect(0,0,500,500);
+  g.translate(250,250); g.rotate(-.35);
+  for(let y=-130;y<130;y+=7){ g.fillStyle = `rgba(${y%3?'150,125,190':'205,170,120'},${.07+Math.random()*.2})`; g.fillRect(-140,y,280,3+Math.random()*8); }
+  cahaya(g,-95,-85,190,'255,214,150,.34'); cahaya(g,100,90,180,'0,0,0,.85'); g.restore();
+  g.strokeStyle = 'rgba(255,214,140,.75)'; g.lineWidth = 2; g.beginPath(); g.arc(250,250,125,2.6,5.2); g.stroke();
+  cincin(0,Math.PI);
+});
+const serbuk = Array.from({length:55},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.6,f:Math.random()*7}));
+const bobot = {};
+function dekat(id){
+  const b = document.getElementById(id).getBoundingClientRect(); if (!b.height) return 0;
+  const tampak = Math.min(b.bottom,innerHeight) - Math.max(b.top,0);
+  const goal = Math.max(0,Math.min(1,tampak/(innerHeight*.7)));
+  bobot[id] = (bobot[id]||0) + (goal-(bobot[id]||0))*.05;
+  return bobot[id];
+}
+function ukurScene(){ size(sc,sx2,innerWidth,innerHeight); }
+addEventListener('resize', ukurScene); ukurScene();
+(function latar(t=0){
+  const g = sx2, w = innerWidth, h = innerHeight, maks = Math.max(1,document.documentElement.scrollHeight-h), p = Math.min(1,scrollY/maks);
+  g.clearRect(0,0,w,h); g.globalAlpha = 1;
+  const hero = dekat('hero'), wajah = dekat('sWajah'), love = dekat('love'), kecil = dekat('sKecil'), galeri = dekat('sGaleri'), au = dekat('sAu'), surat = dekat('letterWrap');
+
+  // pita Bima Sakti
+  g.globalAlpha = Math.max(0,Math.min(1,.42 + love*.55 - wajah*.22 - surat*.25));
+  g.drawImage(bimaSakti, w/2-300 + Math.sin(t/9000)*8, -p*(1300-h), 600, 1300);
+
+  // berangkat: lengkung Bumi
+  if (hero>.01){
+    g.globalAlpha = hero;
+    const R = w*1.5, y = h - 62 + scrollY*.35 + R;
+    const atm = g.createRadialGradient(w/2,y,R-8,w/2,y,R+55); atm.addColorStop(0,'rgba(120,200,255,.75)'); atm.addColorStop(.25,'rgba(74,140,255,.3)'); atm.addColorStop(1,'rgba(74,140,255,0)');
+    g.fillStyle = atm; g.beginPath(); g.arc(w/2,y,R+55,0,7); g.fill();
+    const laut = g.createLinearGradient(0,y-R,0,y-R+130); laut.addColorStop(0,'#1d5da8'); laut.addColorStop(1,'#050d24');
+    g.fillStyle = laut; g.beginPath(); g.arc(w/2,y,R,0,7); g.fill();
+  }
+  // planet bercincin, separuh keluar layar
+  if (kecil>.01){ g.globalAlpha = kecil*.7; const u = w*1.15; g.drawImage(planet, w-u*.58, h*.5-u*.5 + Math.sin(t/4000)*10, u, u); }
+  // serbuk bintang melayang
+  if (galeri>.01) for (const d of serbuk){ g.globalAlpha = galeri*(.35+.3*Math.sin(t/700+d.f)); g.fillStyle = '#ffe29a'; g.beginPath(); g.arc(d.x*w+Math.sin(t/2000+d.f)*22, (((d.y*h - t*.008*d.r)%h)+h)%h, d.r, 0, 7); g.fill(); }
+  // galaksi-galaksi jauh
+  if (au>.01) [[.13,.2,125,1],[.9,.47,90,-1],[.18,.8,100,1],[.77,.9,62,-1]].forEach(([x,y,u,a])=>{ g.save(); g.globalAlpha = au*.6; g.translate(x*w,y*h); g.rotate(-.4); g.scale(1,.55); g.rotate(a*t/9000); g.drawImage(galaksiKecil,-u/2,-u/2,u,u); g.restore(); });
+
+  // bulan: roket mendarat
+  const m = $('#moon'), mb = m.getBoundingClientRect();
+  if (mb.height){
+    const tiba = mb.top < h*.45;
+    if (tiba && !m.classList.contains('land')){ m.classList.add('land'); setTimeout(()=>m.classList.add('done'),3000); }
+    $('#rocket').classList.toggle('hide', mb.top < h*.85);
+  }
+  requestAnimationFrame(latar);
+})();
 </script>
 </body>
 </html>
